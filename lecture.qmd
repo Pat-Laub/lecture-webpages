@@ -1,0 +1,164 @@
+---
+title: "Web version"
+author: "An author"
+---
+
+## Columns {#columns}
+
+::: {.columns}
+::: {.column width="30%"}
+![](lone-figure.png)
+:::
+::: {.column width="70%"}
+{{< video https://www.youtube.com/embed/7bsEN8mwUB8 width="560" height="315" >}}
+:::
+:::
+
+## Wide code in a column {#wide-code}
+
+::: {.columns}
+::: {.column}
+A few words about the output beside them, which on a slide has room for its longest line.
+:::
+::: {.column}
+```
+Estimate  Std. Error  z value  Pr(>|z|)  Estimate  Std. Error  z value
+```
+:::
+:::
+
+## Wide things {#wide-things}
+
+$$X = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 + 13 + 14 + 15 + 16 + 17 + 18 + 19 + 20$$
+
+- A formula in a list: $\begin{pmatrix} 100000000 & 200000000 & 300000000 & 400000000 & 500000000 \end{pmatrix}$
+
+| Longheading | Longheading | Longheading | Longheading | Longheading |
+|---|---|---|---|---|
+| 1 | 2 | 3 | 4 | 5 |
+
+`a_long_function_name(first_argument, second_argument, third_argument, fourth_argument)`
+
+## Hand-made spaces {#spaces}
+
+One.
+
+Two.
+
+<div style="height: 1em" aria-hidden="true"></div>
+
+Three.
+
+<br><br>
+
+Four.
+
+## A blank above a short column {#blank-above}
+
+::: {.columns}
+::: {.column}
+<br>
+
+Short.
+:::
+::: {.column}
+One.
+
+Two.
+
+Three.
+
+Four.
+:::
+:::
+
+## A picture beside text {#picture}
+
+::: {.columns}
+::: {.column}
+A line of text.
+:::
+::: {.column}
+![](lone-figure.png){width="200"}
+:::
+:::
+
+## Two texts {#texts}
+
+::: {.columns}
+::: {.column}
+**Short**
+:::
+::: {.column}
+**Long**
+
+One.
+
+Two.
+:::
+:::
+
+## Undescribed things {#undescribed}
+
+![](lone-figure.png)
+
+![](lone-figure.png){fig-alt="A described picture"}
+
+![A caption](lone-figure.png)
+
+<iframe src="about:blank" title=""></iframe>
+
+## Hidden answer {#hidden-answer}
+
+::: {.callout-tip collapse="true" title="Answer"}
+Forty-two.
+:::
+
+## Table with a blank corner {#corner}
+
+|   | Yes | No |
+|---|---|---|
+| Observed | 1 | 2 |
+
+## Home page {#home-page}
+
+::: {.course-overview}
+About the course, with [a link](https://quarto.org).
+:::
+
+::: {.lecture-grid}
+::: {.module-card}
+#### [Week 1]{.module-label} Getting started
+- [Introduction](https://quarto.org) [(pdf)](https://quarto.org){.pdf-link}
+:::
+:::
+
+> A quotation.
+
+## Repeated title
+
+The first slide.
+
+## Repeated title {#second}
+
+The second slide.
+
+## Repeated title (continued) {#third}
+
+The third slide.
+
+## {#blank}
+
+The fourth slide.
+
+## Next title
+
+The last slide.
+
+::: {.content-visible when-format="revealjs"}
+## Title on both {#on-slides}
+:::
+
+::: {.content-visible unless-format="revealjs"}
+## Title on both {#on-page}
+:::

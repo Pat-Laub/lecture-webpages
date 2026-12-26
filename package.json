@@ -1,0 +1,15 @@
+{
+  "name": "lecture-webpages-tests",
+  "private": true,
+  "scripts": {
+    "render": "quarto render",
+    "render:q2": "q2 render --output-dir build/q2",
+    "test": "playwright test",
+    "test:q2": "DECKS=build/q2 playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

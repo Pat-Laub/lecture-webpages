@@ -1,0 +1,20 @@
+project:
+  type: default
+  output-dir: docs
+  render:
+    - lecture.qmd
+
+format:
+  html:
+    theme:
+      light: _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss
+      dark:
+        - _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss
+        - _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss
+    respect-user-color-scheme: true
+    toc: true
+
+filters:
+  - lecture-webpages
+
+html-math-method: katex
