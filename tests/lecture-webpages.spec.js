@@ -150,14 +150,23 @@ for (const colorScheme of ['light', 'dark'])
       expect(faint).toEqual([]);
     });
 
-    test('the light/dark button is in the corner with its icon in the middle', async ({ page }) => {
-      await page.goto('lecture.html');
-      const button = page.locator('.quarto-color-scheme-toggle.top-right');
-      await expect(button).toBeVisible();
-      const [outer, inner] = [await button.boundingBox(), await button.locator('.bi').boundingBox()];
-      expect(outer.y).toBeLessThan(20);
-      expect(outer.x + outer.width).toBeGreaterThan(page.viewportSize().width - 40);
-      expect(Math.abs(outer.x + outer.width / 2 - inner.x - inner.width / 2)).toBeLessThan(1);
-      expect(Math.abs(outer.y + outer.height / 2 - inner.y - inner.height / 2)).toBeLessThan(1);
-    });
+    // Quarto 1.10 makes it a link; later versions, a button.
+    for (const tag of ['button', 'a']) {
+      test(`the light/dark button is in the corner with its icon in the middle, as a <${tag}>`, async ({ page }) => {
+        await page.goto('lecture.html');
+        const button = page.locator('.quarto-color-scheme-toggle.top-right');
+        await expect(button).toBeVisible();
+        await button.evaluate((el, tag) => {
+          const same = document.createElement(tag);
+          same.className = el.className;
+          same.innerHTML = el.innerHTML;
+          el.replaceWith(same);
+        }, tag);
+        const [outer, inner] = [await button.boundingBox(), await button.locator('.bi').boundingBox()];
+        expect(outer.y).toBeLessThan(20);
+        expect(outer.x + outer.width).toBeGreaterThan(page.viewportSize().width - 40);
+        expect(Math.abs(outer.x + outer.width / 2 - inner.x - inner.width / 2)).toBeLessThan(1);
+        expect(Math.abs(outer.y + outer.height / 2 - inner.y - inner.height / 2)).toBeLessThan(1);
+      });
+    }
   });
