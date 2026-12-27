@@ -2,7 +2,7 @@
 
 A Quarto extension for a course's web pages: how they look, and how material
 written as reveal.js slides reads on them. It is the web-page counterpart of
-[slide-stage](https://github.com/Pat-Laub/slide-stage), which does the slides.
+[lecture-slides](https://github.com/Pat-Laub/lecture-slides), which does the slides.
 
 ```yaml
 format:
