@@ -550,10 +550,10 @@ blockquote.blockquote {
 }
 
 @if $web-dark {
-  // Figures are drawn for white paper, which glares here until pointed at.
+  // Figures are drawn for white paper, which is off-white here until pointed at.
   main img:not(.absolute) {
     background: #ffffff;
-    filter: brightness(0.95);
+    filter: brightness(0.92) sepia(0.14);
 
     &:hover {
       filter: none;
