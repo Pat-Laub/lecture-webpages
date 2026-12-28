@@ -185,3 +185,16 @@ for (const colorScheme of ['light', 'dark'])
       });
     }
   });
+
+test('pictures on a dark page are dimmed until pointed at', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('lecture.html');
+  const picture = page.locator('section#picture img');
+  await expect(picture).toHaveCSS('filter', 'brightness(0.95)');
+  await picture.hover();
+  await expect(picture).toHaveCSS('filter', 'none');
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await expect(picture).toHaveCSS('filter', 'none');
+});
