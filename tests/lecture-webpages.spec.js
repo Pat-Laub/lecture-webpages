@@ -150,6 +150,21 @@ for (const colorScheme of ['light', 'dark'])
       expect(faint).toEqual([]);
     });
 
+    test('the current section stands out in the list of contents', async ({ page }) => {
+      await page.goto('lecture.html');
+      const colour = (selector, property) => page.locator(selector).first()
+        .evaluate((el, property) => getComputedStyle(el)[property], property);
+      const link = await colour('main .citation a', 'color');
+      await expect(page.locator('#TOC a.active').first()).toBeVisible();
+      expect(await colour('#TOC a.active', 'color')).toBe(link);
+      expect(await colour('#TOC a.active', 'borderLeftColor')).toBe(link);
+    });
+
+    test('a citation is marked by more than its colour', async ({ page }) => {
+      await page.goto('lecture.html');
+      await expect(page.locator('main .citation a')).toHaveCSS('text-decoration-line', 'underline');
+    });
+
     // Quarto 1.10 makes it a link; later versions, a button.
     for (const tag of ['button', 'a']) {
       test(`the light/dark button is in the corner with its icon in the middle, as a <${tag}>`, async ({ page }) => {

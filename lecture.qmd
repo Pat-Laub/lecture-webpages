@@ -135,6 +135,12 @@ About the course, with [a link](https://quarto.org).
 
 > A quotation.
 
+[[A citation](#next-title)]{.citation}
+
+::: footer
+Source: a slide's footer.
+:::
+
 ## Repeated title
 
 The first slide.
