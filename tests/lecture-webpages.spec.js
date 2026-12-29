@@ -3,6 +3,10 @@ const { test, expect } = require('@playwright/test');
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 
+// The page embeds a video, whose player would hold up every test.
+test.beforeEach(({ page }) =>
+  page.route('https://www.youtube.com/**', route => route.fulfill({ contentType: 'text/html', body: '' })));
+
 const columns = (page, id) => page.locator(`section#${id} .column`).evaluateAll(
   cols => cols.map(c => {
     const r = c.getBoundingClientRect();
