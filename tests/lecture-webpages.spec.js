@@ -186,6 +186,33 @@ for (const colorScheme of ['light', 'dark'])
     }
   });
 
+// A website's header, which only a phone shows, as tall as the page's name in it.
+for (const lines of [1, 3])
+  test(`the light/dark button is level with the search in a header of ${lines} lines`, async ({ page }) => {
+    await page.route('**/lecture.html', async route => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace(/<body[^>]*>/, `$&
+        <style>@media (min-width: 992px) { .quarto-secondary-nav { display: none; } }</style>
+        <header id="quarto-header" class="fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+          <nav class="quarto-page-breadcrumbs flex-grow-1">${'Module<br>'.repeat(lines)}</nav>
+          <button class="btn quarto-search-button"><i class="bi bi-search"></i></button>
+        </div></nav></header>`) });
+    });
+    await page.setViewportSize(PHONE);
+    await page.goto('lecture.html');
+    const button = page.locator('.quarto-color-scheme-toggle.top-right');
+    const middle = async locator => { const box = await locator.boundingBox(); return box.y + box.height / 2; };
+    const search = page.locator('.quarto-search-button');
+    expect(Math.abs(await middle(button) - await middle(page.locator('.quarto-secondary-nav')))).toBeLessThan(1.5);
+    expect(Math.abs(await middle(button) - await middle(search))).toBeLessThan(1.5);
+    const [left, right] = [await search.boundingBox(), await button.boundingBox()];
+    expect(right.x).toBeGreaterThan(left.x + left.width - 1);
+
+    await page.setViewportSize(DESKTOP);
+    await expect(button).toBeVisible();
+    expect((await button.boundingBox()).y).toBeLessThan(20);
+  });
+
 test('pictures on a dark page are off-white until pointed at', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('lecture.html');
