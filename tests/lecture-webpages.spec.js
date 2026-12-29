@@ -192,7 +192,7 @@ for (const lines of [1, 3])
     await page.route('**/lecture.html', async route => {
       const response = await route.fetch();
       await route.fulfill({ response, body: (await response.text()).replace(/<body[^>]*>/, `$&
-        <style>@media (min-width: 992px) { .quarto-secondary-nav { display: none; } }</style>
+        <style>#quarto-header > nav { padding: 0 1em; } @media (min-width: 992px) { .quarto-secondary-nav { display: none; } }</style>
         <header id="quarto-header" class="fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
           <nav class="quarto-page-breadcrumbs flex-grow-1">${'Module<br>'.repeat(lines)}</nav>
           <button class="btn quarto-search-button"><i class="bi bi-search"></i></button>
@@ -206,7 +206,8 @@ for (const lines of [1, 3])
     expect(Math.abs(await middle(button) - await middle(page.locator('.quarto-secondary-nav')))).toBeLessThan(1.5);
     expect(Math.abs(await middle(button) - await middle(search))).toBeLessThan(1.5);
     const [left, right] = [await search.boundingBox(), await button.boundingBox()];
-    expect(right.x).toBeGreaterThan(left.x + left.width - 1);
+    expect(right.x - left.x - left.width).toBeGreaterThan(10);
+    expect(right.x + right.width).toBeLessThan(PHONE.width - 5);
 
     await page.setViewportSize(DESKTOP);
     await expect(button).toBeVisible();

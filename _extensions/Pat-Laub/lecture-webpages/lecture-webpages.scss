@@ -242,10 +242,16 @@ mark.search-match {
     position: absolute;
   }
 
-  .quarto-secondary-nav [class*="quarto-color-scheme-toggle"] {
-    position: static;
-    flex-shrink: 0;
-    align-self: center;
+  .quarto-secondary-nav {
+    .quarto-color-scheme-toggle.top-right {
+      position: static;
+    }
+
+    .container-fluid > [class*="quarto-color-scheme-toggle"] {
+      flex-shrink: 0;
+      align-self: center;
+      margin: 0 -1.25rem 0 1rem;
+    }
   }
 }
 
