@@ -96,17 +96,18 @@ test('a picture or embed with no description is named after its caption or secti
 if (!process.env.DECKS) test('pictures wait to be scrolled to, and their space is kept until then', async ({ page }) => {
   let load;
   const allowed = new Promise(resolve => load = resolve);
-  await page.route('**/*.png', async route => { await allowed; await route.continue(); });
+  await page.route('**/*.{png,svg}', async route => { await allowed; await route.continue(); });
   await page.goto('lecture.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('main img[loading="lazy"]')).toHaveCount(8);
-  const pictures = page.locator('main img[src$=".png"]');
+  await expect(page.locator('main img[loading="lazy"]')).toHaveCount(10);
+  const pictures = page.locator('main img[style*="aspect-ratio"]');
   const sizes = () => pictures.evaluateAll(els => els.map(e => [e.offsetWidth, e.offsetHeight]));
   const before = await sizes();
   load();
   await pictures.evaluateAll(els => Promise.all(els.map(e => { e.loading = 'eager'; return e.decode(); })));
   expect(await sizes()).toEqual(before);
-  const shapes = await pictures.evaluateAll(els => els.map(e => e.clientWidth / e.clientHeight));
-  for (const shape of shapes) expect(Math.abs(shape - 485 / 491)).toBeLessThan(0.02);
+  const shapes = await pictures.evaluateAll(els => els.map(e => [e.src.endsWith('.svg') ? 60 / 40 : 485 / 491, e.clientWidth / e.clientHeight]));
+  for (const [own, shape] of shapes) expect(Math.abs(shape - own)).toBeLessThan(0.02);
+  expect(await page.locator('main img[src="drawing-with-size.svg"]').evaluate(e => e.offsetWidth)).toBe(160);
 });
 
 // Safari and Firefox print without the pictures that are still waiting.
@@ -118,7 +119,7 @@ test('printing loads every picture', async ({ page }) => {
 
 test('a picture whose size is not known loads with the page', async ({ page }) => {
   await page.goto('lecture.html');
-  await expect(page.locator('section#pictures img[src$=".svg"]')).not.toHaveAttribute('loading');
+  await expect(page.locator('section#pictures img[src$=".svg"]').last()).not.toHaveAttribute('loading');
 });
 
 test('a hidden answer opens from the keyboard', async ({ page }) => {

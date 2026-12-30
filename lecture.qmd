@@ -116,6 +116,10 @@ Two.
 
 ![](lone-figure.png){style="border-top: 40px solid"}
 
+![](drawing-with-size.svg)
+
+![](drawing.svg){width="50%"}
+
 ![](drawing.svg)
 
 ## Hidden answer {#hidden-answer}
