@@ -74,5 +74,5 @@ npm run test:q2
 
 ## Releasing
 
-`_extensions/Pat-Laub/lecture-webpages/` is released as `dist-vX.Y.Z` tags, which
+`_extensions/Pat-Laub/lecture-webpages/` is released as `vX.Y.Z` tags, which
 hold only that folder, for `git subtree pull --squash`.
