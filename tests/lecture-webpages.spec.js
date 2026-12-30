@@ -110,6 +110,24 @@ if (!process.env.DECKS) test('pictures wait to be scrolled to, and their space i
   expect(await page.locator('main img[src="drawing-with-size.svg"]').evaluate(e => e.offsetWidth)).toBe(160);
 });
 
+for (const [address, waits] of [['lecture.html', true], ['lecture.html#pictures', false]]) {
+  test(`formulas far down wait for the first screen, unless it is not the top: ${address}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 100 });
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      // A theme can correct each formula once KaTeX has drawn it.
+      const render = katex.render;
+      katex.render = (tex, el, options) => {
+        render(tex, el, options);
+        el.querySelector('.katex')?.classList.add('corrected');
+      };
+      requestAnimationFrame(() => window.waiting = document.querySelectorAll('.math:not(:has(.katex))').length);
+    }));
+    await page.goto(address);
+    expect(await page.evaluate(() => window.waiting > 0)).toBe(waits);
+    await expect(page.locator('.math:not(:has(.corrected))')).toHaveCount(0);
+  });
+}
+
 // Safari and Firefox print without the pictures that are still waiting.
 test('printing from the keyboard loads every picture first', async ({ page }) => {
   await page.goto('lecture.html');
