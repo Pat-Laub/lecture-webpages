@@ -181,6 +181,16 @@ test('only things that scroll take the keyboard', async ({ page }) => {
   await expect(table).not.toHaveAttribute('tabindex');
 });
 
+test('a formula is measured once its font has arrived', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.addInitScript(() => addEventListener('load', () => document.querySelector('main').insertAdjacentHTML('beforeend',
+    '<p id="late" style="font: 20px KaTeX_Fraktur, monospace; width: 180px; white-space: nowrap; overflow-x: auto">iiiiiiiiiiiiiiiiiiii</p>'), true));
+  await page.goto('lecture.html');
+  await expect(page.locator('section#wide-things table')).toHaveAttribute('tabindex', '0');
+  expect(await page.locator('#late').evaluate(async el => { await document.fonts.ready; return el.scrollWidth > el.clientWidth; })).toBe(false);
+  await expect(page.locator('#late')).not.toHaveAttribute('tabindex');
+});
+
 test('a blank corner is not a table heading', async ({ page }) => {
   await page.goto('lecture.html');
   await expect(page.locator('section#corner').getByRole('columnheader')).toHaveCount(2);
