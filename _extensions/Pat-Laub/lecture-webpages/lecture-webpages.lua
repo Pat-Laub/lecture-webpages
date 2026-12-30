@@ -97,6 +97,15 @@ window.addEventListener('DOMContentLoaded', () => {
   for (const event of ['load', 'scroll', 'beforeprint']) window.addEventListener(event, finish, { capture: true, once: true });
   requestAnimationFrame(() => document.fonts.ready.then(() => setTimeout(finish)));
 }, true);
+// Fetch another page of the site once the pointer rests on its link, so that it opens sooner.
+let resting;
+document.addEventListener('pointerover', event => {
+  clearTimeout(resting);
+  const link = event.target.closest('a[href]');
+  if (event.pointerType === 'touch' || link?.origin !== location.origin ||
+      link.pathname === location.pathname || !/(\/|\.html)$/.test(link.pathname)) return;
+  resting = setTimeout(() => fetch(link.href).catch(() => {}), 65);
+});
 // Safari and Firefox print without the pictures still waiting to be scrolled to.
 // Loading them on beforeprint is too late: Chrome prints without them, and Safari's
 // pages can come out blank.

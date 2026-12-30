@@ -36,6 +36,7 @@ slides, which rarely suit a web page. So here:
   width, and every picture in Quarto 2.
 - KaTeX formulas far down the page are drawn just after the first screen, which then
   appears sooner. A link to a section draws them all first, to land in the right place.
+- Resting the pointer on a link to another page of the site starts fetching that page.
 - ⌘P or Ctrl+P loads every picture, then prints. Printed from the menu instead, Safari
   and Firefox leave out the pictures not yet scrolled to.
 - A wide formula, table or line of code scrolls by itself, not the whole page.
