@@ -31,6 +31,8 @@ slides, which rarely suit a web page. So here:
   with a space (a `<br>`, or an empty `div` with a `height`). Other spaces added
   by hand are dropped, as the page has its own.
 - Pictures, videos and embeds shrink to the page and keep their shape.
+- A picture loads when it is scrolled near, with its space kept until then. SVG and
+  WebP pictures load with the page, and so does every picture in Quarto 2.
 - A wide formula, table or line of code scrolls by itself, not the whole page.
 - A title that is blank, repeated or "(continued)" is dropped.
 - With a dark theme, the light/dark button floats at the top right rather than

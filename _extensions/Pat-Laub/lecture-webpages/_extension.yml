@@ -7,3 +7,6 @@ contributes:
     # After Quarto's own filters, so that callouts and videos are already HTML.
     - at: post-quarto
       path: lecture-webpages.lua
+    # After Quarto has moved the style of a picture with a caption to its figure.
+    - at: post-render
+      path: pictures.lua
