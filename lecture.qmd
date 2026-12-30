@@ -108,6 +108,14 @@ Two.
 
 <iframe src="about:blank" title=""></iframe>
 
+## Pictures {#pictures}
+
+![](lone-figure.png){width="50%"}
+
+![](lone-figure.png){style="max-height: 100px"}
+
+![](drawing.svg)
+
 ## Hidden answer {#hidden-answer}
 
 ::: {.callout-tip collapse="true" title="Answer"}

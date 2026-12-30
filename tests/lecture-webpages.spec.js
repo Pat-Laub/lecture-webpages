@@ -92,6 +92,34 @@ test('a picture or embed with no description is named after its caption or secti
   await expect(section.locator('iframe')).toHaveAttribute('title', 'Undescribed things');
 });
 
+// Quarto 2 can't tell the filter how big a picture is, so there they all load with the page.
+if (!process.env.DECKS) test('pictures wait to be scrolled to, and their space is kept until then', async ({ page }) => {
+  let load;
+  const allowed = new Promise(resolve => load = resolve);
+  await page.route('**/*.png', async route => { await allowed; await route.continue(); });
+  await page.goto('lecture.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('main img[loading="lazy"]')).toHaveCount(7);
+  const pictures = page.locator('main img[src$=".png"]');
+  const sizes = () => pictures.evaluateAll(els => els.map(e => [e.offsetWidth, e.offsetHeight]));
+  const before = await sizes();
+  load();
+  await pictures.evaluateAll(els => Promise.all(els.map(e => { e.loading = 'eager'; return e.decode(); })));
+  expect(await sizes()).toEqual(before);
+  for (const [width, height] of before) expect(width / height).toBeCloseTo(485 / 491, 1);
+});
+
+// Safari and Firefox print without the pictures that are still waiting.
+test('printing loads every picture', async ({ page }) => {
+  await page.goto('lecture.html');
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(page.locator('img[loading="lazy"]')).toHaveCount(0);
+});
+
+test('a picture whose size is not known loads with the page', async ({ page }) => {
+  await page.goto('lecture.html');
+  await expect(page.locator('section#pictures img[src$=".svg"]')).not.toHaveAttribute('loading');
+});
+
 test('a hidden answer opens from the keyboard', async ({ page }) => {
   await page.goto('lecture.html');
   const header = page.locator('section#hidden-answer .callout-header');
