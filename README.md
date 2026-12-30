@@ -34,6 +34,8 @@ slides, which rarely suit a web page. So here:
 - A picture loads when it is scrolled near, with its space kept until then. WebP
   pictures load with the page, as does an SVG with only a `viewBox` that isn't given a
   width, and every picture in Quarto 2.
+- ⌘P or Ctrl+P loads every picture, then prints. Printed from the menu instead, Safari
+  and Firefox leave out the pictures not yet scrolled to.
 - A wide formula, table or line of code scrolls by itself, not the whole page.
 - A title that is blank, repeated or "(continued)" is dropped.
 - With a dark theme, the light/dark button floats at the top right rather than
