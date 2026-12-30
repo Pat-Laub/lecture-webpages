@@ -111,10 +111,14 @@ if (!process.env.DECKS) test('pictures wait to be scrolled to, and their space i
 });
 
 // Safari and Firefox print without the pictures that are still waiting.
-test('printing loads every picture', async ({ page }) => {
+test('printing from the keyboard loads every picture first', async ({ page }) => {
   await page.goto('lecture.html');
-  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-  await expect(page.locator('img[loading="lazy"]')).toHaveCount(0);
+  await page.route('**/*.{png,svg}', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.continue(); });
+  await page.evaluate(() => window.print = () => {
+    window.printed = [...document.images].filter(img => !img.complete || !img.naturalWidth).length;
+  });
+  await page.keyboard.press('ControlOrMeta+p');
+  await expect.poll(() => page.evaluate(() => window.printed)).toBe(0);
 });
 
 test('a picture whose size is not known loads with the page', async ({ page }) => {
