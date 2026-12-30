@@ -114,6 +114,8 @@ Two.
 
 ![](lone-figure.png){style="max-height: 100px"}
 
+![](lone-figure.png){style="border-top: 40px solid"}
+
 ![](drawing.svg)
 
 ## Hidden answer {#hidden-answer}

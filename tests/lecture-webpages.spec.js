@@ -98,14 +98,15 @@ if (!process.env.DECKS) test('pictures wait to be scrolled to, and their space i
   const allowed = new Promise(resolve => load = resolve);
   await page.route('**/*.png', async route => { await allowed; await route.continue(); });
   await page.goto('lecture.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('main img[loading="lazy"]')).toHaveCount(7);
+  await expect(page.locator('main img[loading="lazy"]')).toHaveCount(8);
   const pictures = page.locator('main img[src$=".png"]');
   const sizes = () => pictures.evaluateAll(els => els.map(e => [e.offsetWidth, e.offsetHeight]));
   const before = await sizes();
   load();
   await pictures.evaluateAll(els => Promise.all(els.map(e => { e.loading = 'eager'; return e.decode(); })));
   expect(await sizes()).toEqual(before);
-  for (const [width, height] of before) expect(width / height).toBeCloseTo(485 / 491, 1);
+  const shapes = await pictures.evaluateAll(els => els.map(e => e.clientWidth / e.clientHeight));
+  for (const shape of shapes) expect(Math.abs(shape - 485 / 491)).toBeLessThan(0.02);
 });
 
 // Safari and Firefox print without the pictures that are still waiting.
