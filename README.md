@@ -74,5 +74,6 @@ npm run test:q2
 
 ## Releasing
 
-`_extensions/Pat-Laub/lecture-webpages/` is released as `vX.Y.Z` tags, which
-hold only that folder, for `git subtree pull --squash`.
+Raise the version in `_extension.yml` and commit it, then run `release-extension`,
+which tags the extension's folder on its own as `vX.Y.Z`. Projects pick the release up
+with `update-extensions`.
