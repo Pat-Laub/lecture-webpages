@@ -128,6 +128,23 @@ for (const [address, waits] of [['lecture.html', true], ['lecture.html#pictures'
   });
 }
 
+test('a page is fetched once the pointer rests on its link', async ({ page }) => {
+  await page.goto('lecture.html');
+  const asked = [];
+  await page.route('**/{next,passed}.html', route => {
+    asked.push(route.request().url().split('/').pop());
+    return route.fulfill({ body: '' });
+  });
+  await page.evaluate(() => {
+    for (const name of ['passed', 'next']) document.body.insertAdjacentHTML('afterbegin',
+      `<a id="${name}" href="${name}.html" style="position: fixed; z-index: 9999; top: 0; left: ${name === 'next' ? 200 : 0}px">${name}</a>`);
+    document.querySelector('#passed').dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  });
+  await page.locator('#next').hover();
+  await expect.poll(() => asked).toEqual(['next.html']);
+});
+
 // Safari and Firefox print without the pictures that are still waiting.
 test('printing from the keyboard loads every picture first', async ({ page }) => {
   await page.goto('lecture.html');
