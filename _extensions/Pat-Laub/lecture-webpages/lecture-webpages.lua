@@ -118,7 +118,7 @@ window.addEventListener('keydown', async event => {
   }));
   window.print();
 });
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
   const all = selector => document.querySelectorAll('main ' + selector);
   for (const header of all('.callout-header[data-bs-toggle]')) {
     header.setAttribute('role', 'button');
@@ -129,6 +129,9 @@ window.addEventListener('load', () => {
       header.click();
     });
   }
+  // Laying out the last formulas asks for their fonts, and they are too wide until then.
+  document.body.getBoundingClientRect();
+  await document.fonts.ready;
   for (const el of all(':is(.cell-output, .sourceCode, pre, table, p, .katex-display)')) {
     const scrolls = (size, room, overflow) => size > room + 1 && /auto|scroll/.test(overflow);
     const style = getComputedStyle(el);
