@@ -81,6 +81,22 @@ document.addEventListener('DOMContentLoaded', () => {
   phone.addEventListener('change', place);
   place();
 });
+// A lecture can have hundreds of formulas. Quarto draws them all before the page shows,
+// so keep those far down until the first screen is finished. They stay in order, as a
+// formula can define a macro for later ones.
+window.addEventListener('DOMContentLoaded', () => {
+  const maths = [...document.querySelectorAll('.math')];
+  const first = maths.findIndex(el => el.getBoundingClientRect().top > 2 * innerHeight);
+  if (!window.katex || location.hash || first < 0) return;
+  const far = new Set(maths.slice(first)), waiting = [], render = katex.render;
+  katex.render = (...formula) => far.has(formula[1]) ? waiting.push(formula) : render(...formula);
+  const finish = () => {
+    far.clear();
+    for (const formula of waiting.splice(0)) katex.render(...formula);
+  };
+  for (const event of ['load', 'scroll', 'beforeprint']) window.addEventListener(event, finish, { capture: true, once: true });
+  requestAnimationFrame(() => document.fonts.ready.then(() => setTimeout(finish)));
+}, true);
 // Safari and Firefox print without the pictures still waiting to be scrolled to.
 // Loading them on beforeprint is too late: Chrome prints without them, and Safari's
 // pages can come out blank.
