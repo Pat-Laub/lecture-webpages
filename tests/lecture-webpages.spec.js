@@ -145,10 +145,17 @@ test('a page is fetched once the pointer rests on its link', async ({ page }) =>
   await expect.poll(() => asked).toEqual(['next.html']);
 });
 
+test('pictures far down load once the page has, without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 100 });
+  await page.goto('lecture.html');
+  await expect.poll(() => page.evaluate(() =>
+    [...document.querySelectorAll('main img')].filter(img => !img.complete || !img.naturalWidth).length)).toBe(0);
+});
+
 // Safari and Firefox print without the pictures that are still waiting.
 test('printing from the keyboard loads every picture first', async ({ page }) => {
-  await page.goto('lecture.html');
   await page.route('**/*.{png,svg}', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.continue(); });
+  await page.goto('lecture.html');
   await page.evaluate(() => window.print = () => {
     window.printed = [...document.images].filter(img => !img.complete || !img.naturalWidth).length;
   });
