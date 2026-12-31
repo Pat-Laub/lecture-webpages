@@ -47,7 +47,7 @@ Leave out `dark` for a page that is always light.
   `fig-alt` is better still.
 
 To print, press <kbd>⌘P</kbd> or <kbd>Ctrl+P</kbd>. From the menu, Safari and Firefox leave
-out pictures you haven't scrolled to. [DEVELOPING.md](DEVELOPING.md) has the full list of
+out pictures that haven't loaded yet. [DEVELOPING.md](DEVELOPING.md) has the full list of
 what changes.
 
 ## Changing the colours

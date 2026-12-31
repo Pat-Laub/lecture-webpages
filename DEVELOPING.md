@@ -13,14 +13,15 @@ slides, which rarely suit a web page. So here:
   with a space (a `<br>`, or an empty `div` with a `height`). Other spaces added
   by hand are dropped, as the page has its own.
 - Pictures, videos and embeds shrink to the page and keep their shape.
-- A picture loads when it is scrolled near, with its space kept until then. WebP
+- Pictures far down load one at a time once the page has, or sooner if scrolled near,
+  with their space kept until then. WebP
   pictures load with the page, as does an SVG with only a `viewBox` that isn't given a
   width, and every picture in Quarto 2.
 - KaTeX formulas far down the page are drawn just after the first screen, which then
   appears sooner. A link to a section draws them all first, to land in the right place.
 - Resting the pointer on a link to another page of the site starts fetching that page.
 - ⌘P or Ctrl+P loads every picture, then prints. Printed from the menu instead, Safari
-  and Firefox leave out the pictures not yet scrolled to.
+  and Firefox leave out the pictures not yet loaded.
 - A wide formula, table or line of code scrolls by itself, not the whole page.
 - A title that is blank, repeated or "(continued)" is dropped.
 - With a dark theme, the light/dark button floats at the top right rather than
